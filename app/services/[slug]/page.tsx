@@ -1,8 +1,14 @@
+
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/services";
-import { CheckCircle2, ArrowLeft, ArrowRight, Layers } from "lucide-react";
+import {
+    CheckCircle2,
+    ArrowLeft,
+    ArrowRight,
+    Layers,
+} from "lucide-react";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -17,95 +23,161 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     }
 
     return (
-        <main className="min-h-screen bg-navy text-white pt-24 pb-28 border-t border-white/10 selection:bg-cyan selection:text-navy">
-            <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-                {/* Back Link */}
-                <div className="mb-8">
+        <main className="min-h-screen bg-[#F8F8F6] text-[#17243A]">
+
+            {/* PAGE CONTENT */}
+            <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-28 md:pt-32 lg:px-12">
+
+                {/* BACK LINK */}
+                <div className="mb-10">
                     <Link
                         href="/services"
-                        className="inline-flex items-center gap-2 font-mono text-xs text-white/60 hover:text-cyan transition-colors"
+                        className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#17243A]/60 transition-colors hover:text-[#B9852F]"
                     >
-                        <ArrowLeft className="w-4 h-4" />
-                        ALL SERVICES
+                        <ArrowLeft
+                            size={16}
+                            className="transition-transform group-hover:-translate-x-1"
+                        />
+                        All Services
                     </Link>
                 </div>
 
-                {/* Service Header */}
-                <div className="max-w-4xl mb-12">
-                    <div className="flex items-center gap-3 mb-3">
-                        <span className="h-px w-8 bg-cyan" />
-                        <p className="label-technical text-cyan text-xs">SERVICE</p>
+                {/* SERVICE INTRODUCTION */}
+                <section className="mb-16 grid items-center gap-10 md:mb-20 lg:grid-cols-2 lg:gap-16">
+
+                    {/* IMAGE */}
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]">
+                        <Image
+                            src={service.image}
+                            alt={service.title}
+                            fill
+                            priority
+                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1E3D]/40 to-transparent" />
+
+                        <div className="absolute bottom-5 left-5">
+                            <span className="bg-[#0A1E3D]/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
+                                Thermo Expert Construction
+                            </span>
+                        </div>
                     </div>
-                    <h1 className="font-heading font-semibold text-4xl md:text-6xl lg:text-[4.8rem] leading-[0.95] tracking-[-0.03em] mb-6">
-                        {service.title}
-                    </h1>
-                    <p className="text-white/70 font-body text-lg md:text-xl leading-relaxed">
-                        {service.tagline}
-                    </p>
-                </div>
 
-                {/* Service Hero Image */}
-                <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-[#151c24] border border-white/15 overflow-hidden mb-16">
-                    <Image
-                        src={service.image}
-                        alt={service.title}
-                        fill
-                        className="object-cover"
-                        priority
-                        sizes="100vw"
-                    />
-                </div>
+                    {/* TEXT */}
+                    <div>
+                        <div className="mb-5 flex items-center gap-3">
+                            <span className="h-px w-8 bg-[#E5AD45]" />
+                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B9852F]">
+                                OUR SERVICES
+                            </p>
+                        </div>
 
-                {/* Main Content Grid: Description & What It Covers */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-20 border-b border-white/15">
-                    {/* Left Column: Service Description */}
-                    <div className="lg:col-span-6 space-y-6">
-                        <h2 className="font-heading text-2xl md:text-3xl font-medium tracking-tight">
-                            SCOPE &amp; APPROACH
+                        <h1 className="mb-6 font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[3.5rem]">
+                            {service.title}
+                        </h1>
+
+                        <p className="max-w-xl text-sm leading-7 text-[#17243A]/70 md:text-base">
+                            {service.tagline}
+                        </p>
+
+                        <div className="mt-8 h-px w-full max-w-sm bg-[#17243A]/10" />
+                    </div>
+                </section>
+
+                {/* DESCRIPTION AND FEATURES */}
+                <section className="grid grid-cols-1 gap-8 border-t border-[#17243A]/10 py-14 md:py-16 lg:grid-cols-12 lg:gap-12">
+
+                    {/* DESCRIPTION */}
+                    <div className="space-y-5 lg:col-span-5">
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="h-px w-7 bg-[#E5AD45]" />
+                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B9852F]">
+                                THE SERVICE
+                            </p>
+                        </div>
+
+                        <h2 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">
+                            Scope &amp; Approach
                         </h2>
-                        <p className="text-white/70 font-body text-sm md:text-base leading-relaxed">
+
+                        <p className="text-sm leading-7 text-[#17243A]/70 md:text-base">
                             {service.description}
                         </p>
                     </div>
 
-                    {/* Right Column: What The Service Covers */}
-                    <div className="lg:col-span-6 bg-[#151c24]/50 border border-white/15 p-8 md:p-10 flex flex-col justify-between">
-                        <div>
-                            <div className="flex items-center gap-2 mb-6 text-cyan font-mono text-xs tracking-widest uppercase">
-                                <Layers className="w-4 h-4" />
+                    {/* FEATURES */}
+                    <div className="border border-[#17243A]/10 bg-white p-7 md:p-9 lg:col-span-6 lg:col-start-7">
+                        <div className="mb-7 flex items-center gap-3">
+                            <Layers
+                                size={19}
+                                className="text-[#B9852F]"
+                            />
+                            <h2 className="font-heading text-lg font-semibold text-[#17243A] md:text-xl">
                                 What This Covers
-                            </div>
-                            <ul className="space-y-4">
-                                {service.features.map((feature, idx) => (
-                                    <li
-                                        key={idx}
-                                        className="flex items-start gap-3 font-body text-sm md:text-base text-white/90"
-                                    >
-                                        <CheckCircle2 className="w-5 h-5 text-cyan shrink-0 mt-0.5" />
-                                        <span>{feature}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            </h2>
                         </div>
-                    </div>
-                </div>
 
-                {/* Related Project Showcase Box */}
-                <div className="mt-16 bg-[#151c24] border border-white/15 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div>
-                        <span className="font-mono text-[10px] tracking-widest uppercase text-cyan block mb-2">
-                            RELATED PROJECT
-                        </span>
-                        <h3 className="font-heading text-2xl md:text-3xl text-white font-medium">
-                            {service.relatedProjectTitle}
-                        </h3>
+                        <ul className="space-y-5">
+                            {service.features.map((feature, idx) => (
+                                <li
+                                    key={idx}
+                                    className="flex items-start gap-3 text-sm leading-6 text-[#17243A]/80 md:text-base"
+                                >
+                                    <CheckCircle2
+                                        size={19}
+                                        className="mt-0.5 shrink-0 text-[#B9852F]"
+                                    />
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
+                </section>
+
+                {/* RELATED PROJECT */}
+                <section className="mt-8 bg-[#0A1E3D] p-8 text-white md:p-12 lg:p-14">
+                    <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+
+                        <div className="max-w-2xl">
+                            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5AD45]">
+                                RELATED PROJECT
+                            </p>
+
+                            <h2 className="font-heading text-2xl font-semibold leading-tight md:text-3xl">
+                                {service.relatedProjectTitle}
+                            </h2>
+
+                            <p className="mt-4 text-sm leading-7 text-white/60">
+                                Explore a related project from our work.
+                            </p>
+                        </div>
+
+                        <Link
+                            href={`/our-work/${service.relatedProjectSlug}`}
+                            className="group inline-flex shrink-0 items-center gap-4 bg-[#E5AD45] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#0A1E3D] transition-colors duration-300 hover:bg-white"
+                        >
+                            VIEW CASE STUDY
+                            <ArrowRight
+                                size={17}
+                                className="transition-transform duration-300 group-hover:translate-x-1"
+                            />
+                        </Link>
+                    </div>
+                </section>
+
+                {/* BACK TO SERVICES */}
+                <div className="mt-10">
                     <Link
-                        href={`/our-work/${service.relatedProjectSlug}`}
-                        className="group inline-flex items-center gap-3 bg-cyan text-navy font-mono text-xs tracking-widest uppercase px-6 py-3.5 font-medium hover:bg-white transition-colors"
+                        href="/services"
+                        className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#17243A]/60 transition-colors hover:text-[#B9852F]"
                     >
-                        <span>VIEW CASE STUDY</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        <ArrowLeft
+                            size={15}
+                            className="transition-transform group-hover:-translate-x-1"
+                        />
+                        Explore Other Services
                     </Link>
                 </div>
             </div>

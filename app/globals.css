@@ -1,32 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand colors from logo */
-  --color-navy: #0a1e3d;
-  --color-navy-light: #12294f;
-  --color-blue: #1e5fa8;
-  --color-cyan: #3bb4e5;
-  --color-cyan-soft: #7dd3f0;
-  --color-charcoal: #16181c;
-  --color-concrete: #8b8d92;
-  --color-offwhite: #f5f5f3;
+  /* Thermo Expert brand colours */
+  --color-navy: #0A1E3D;
+  --color-navy-light: #12294F;
+  --color-blue: #1E5FA8;
+  --color-blue-light: #3B82C4;
 
-  /* Fonts — matched to variables actually created in app/layout.tsx */
+  /* Gold accents from the reference design */
+  --color-gold: #E5AD45;
+  --color-gold-light: #F3C66B;
+
+  /* Supporting colours */
+  --color-cyan: #3BB4E5;
+  --color-cyan-soft: #7DD3F0;
+  --color-charcoal: #16181C;
+  --color-concrete: #8B8D92;
+  --color-offwhite: #F5F5F3;
+  --color-white: #FFFFFF;
+
+  /* Typography */
   --font-heading: var(--font-space);
   --font-body: var(--font-inter);
-  --font-mono: var(--font-mono);
+  --font-code: var(--font-mono);
 }
 
+/* Global document styling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   background-color: var(--color-offwhite);
   color: var(--color-navy);
   font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Heading typography */
 h1,
 h2,
 h3,
@@ -36,16 +49,22 @@ h6 {
   font-family: var(--font-heading), sans-serif;
 }
 
-/* Uppercase technical label style, used across the site */
+/* Technical labels */
 .label-technical {
   font-family: var(--font-body), sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Respect reduced motion globally */
+/* Text selection */
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
 
   *,

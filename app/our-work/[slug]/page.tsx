@@ -1,8 +1,16 @@
+
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
-import { ArrowLeft, MapPin, Layers, CheckCircle2, Calendar } from "lucide-react";
+import {
+    ArrowLeft,
+    ArrowRight,
+    MapPin,
+    Layers,
+    CheckCircle2,
+    Calendar,
+} from "lucide-react";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -17,149 +25,210 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     }
 
     return (
-        <main className="min-h-screen bg-navy text-white pt-24 pb-28 border-t border-white/10 selection:bg-cyan selection:text-navy">
+        <main className="min-h-screen bg-[#F8F8F6] pb-24 pt-28 text-[#17243A] md:pt-32">
             <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
 
-                {/* Back Link */}
-                <div className="mb-8">
+                {/* BACK LINK */}
+                <div className="mb-10">
                     <Link
                         href="/our-work"
-                        className="inline-flex items-center gap-2 label-technical text-white/60 hover:text-cyan transition-colors"
+                        className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#17243A]/60 transition-colors hover:text-[#B9852F]"
                     >
-                        <ArrowLeft className="w-4 h-4" />
-                        BACK TO ARCHIVE
+                        <ArrowLeft
+                            size={16}
+                            className="transition-transform group-hover:-translate-x-1"
+                        />
+                        Back to our work
                     </Link>
                 </div>
 
-                {/* Project Header Info */}
-                <div className="pb-12 border-b border-white/15 mb-12">
-                    <div className="mb-10">
-                        <div className="flex items-center gap-3 mb-3">
-                            <span className="h-px w-8 bg-cyan" />
-                            <p className="label-technical text-cyan text-xs">PROJECT #{project.slug.toUpperCase()}</p>
-                        </div>
-                        <h1 className="font-heading font-semibold text-4xl md:text-6xl lg:text-[5rem] leading-[0.95] tracking-[-0.03em] mb-4">
+                {/* PROJECT INTRODUCTION */}
+                <section className="mb-12 border-b border-[#17243A]/10 pb-10 md:mb-14 md:pb-12">
+                    <div className="mb-5 flex items-center gap-3">
+                        <span className="h-px w-8 bg-[#E5AD45]" />
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B9852F]">
+                            PROJECT / {project.category}
+                        </p>
+                    </div>
+
+                    <div className="grid items-end gap-7 lg:grid-cols-2">
+                        <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[3.5rem]">
                             {project.title}
                         </h1>
-                        <p className="text-white/60 font-body text-base md:text-lg max-w-2xl leading-relaxed">
+
+                        <p className="max-w-xl text-sm leading-7 text-[#17243A]/70 md:text-base lg:ml-auto">
                             {project.description}
                         </p>
                     </div>
+                </section>
 
-                    {/* Stat strip */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 pt-8 border-t border-white/10">
-                        <div>
-                            <div className="flex items-center gap-2 mb-2 text-white/40">
-                                <MapPin className="w-3.5 h-3.5 text-cyan" />
-                                <span className="label-technical text-[11px]">Location</span>
-                            </div>
-                            <p className="font-heading text-base md:text-lg text-white">
-                                {project.location || "Nairobi, Kenya"}
-                            </p>
+                {/* PROJECT INFORMATION */}
+                <section className="mb-14 grid grid-cols-2 gap-7 border-b border-[#17243A]/10 pb-10 md:grid-cols-4 md:gap-6">
+                    <div>
+                        <div className="mb-3 flex items-center gap-2 text-[#B9852F]">
+                            <MapPin size={16} />
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#17243A]/55">
+                                Location
+                            </span>
                         </div>
-
-                        <div>
-                            <div className="flex items-center gap-2 mb-2 text-white/40">
-                                <Layers className="w-3.5 h-3.5 text-cyan" />
-                                <span className="label-technical text-[11px]">Project Type</span>
-                            </div>
-                            <p className="font-heading text-base md:text-lg text-white">
-                                {project.category}
-                            </p>
-                        </div>
-
-                        <div>
-                            <div className="flex items-center gap-2 mb-2 text-white/40">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-cyan" />
-                                <span className="label-technical text-[11px]">Status</span>
-                            </div>
-                            <p className="font-heading text-base md:text-lg text-cyan">
-                                Completed
-                            </p>
-                        </div>
-
-                        <div>
-                            <div className="flex items-center gap-2 mb-2 text-white/40">
-                                <Calendar className="w-3.5 h-3.5 text-cyan" />
-                                <span className="label-technical text-[11px]">Timeline</span>
-                            </div>
-                            <p className="font-heading text-base md:text-lg text-white">
-                                {project.year || "2026"}
-                            </p>
-                        </div>
+                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
+                            {project.location || "Not specified"}
+                        </p>
                     </div>
-                </div>
 
-                {/* Large Hero Image */}
-                <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-[#151c24] border border-white/15 overflow-hidden mb-16">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                        priority
-                        sizes="100vw"
-                    />
-                </div>
+                    <div>
+                        <div className="mb-3 flex items-center gap-2 text-[#B9852F]">
+                            <Layers size={16} />
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#17243A]/55">
+                                Project Type
+                            </span>
+                        </div>
+                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
+                            {project.category}
+                        </p>
+                    </div>
 
-                {/* Detailed Overview & Gallery Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
-                    <div className="lg:col-span-5 space-y-6">
-                        <h2 className="font-heading text-2xl md:text-3xl font-medium tracking-tight">
-                            SCOPE &amp; EXECUTION
+                    <div>
+                        <div className="mb-3 flex items-center gap-2 text-[#B9852F]">
+                            <CheckCircle2 size={16} />
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#17243A]/55">
+                                Status
+                            </span>
+                        </div>
+                        <p className="text-sm font-semibold text-[#B9852F] md:text-base">
+                            Completed
+                        </p>
+                    </div>
+
+                    <div>
+                        <div className="mb-3 flex items-center gap-2 text-[#B9852F]">
+                            <Calendar size={16} />
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#17243A]/55">
+                                Timeline
+                            </span>
+                        </div>
+                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
+                            {project.year || "2026"}
+                        </p>
+                    </div>
+                </section>
+
+                {/* MAIN PROJECT IMAGE */}
+                <section className="mb-16 md:mb-20">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E8E8E3] md:aspect-[21/9]">
+                        <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            priority
+                            className="object-cover"
+                            sizes="100vw"
+                        />
+                    </div>
+                </section>
+
+                {/* PROJECT OVERVIEW AND GALLERY */}
+                <section className="mb-20 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+
+                    {/* PROJECT OVERVIEW */}
+                    <div className="lg:col-span-5">
+                        <div className="mb-5 flex items-center gap-3">
+                            <span className="h-px w-7 bg-[#E5AD45]" />
+                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B9852F]">
+                                PROJECT DETAILS
+                            </p>
+                        </div>
+
+                        <h2 className="mb-5 font-heading text-2xl font-semibold tracking-tight md:text-3xl">
+                            Scope &amp; Execution
                         </h2>
-                        <p className="text-white/70 font-body text-sm md:text-base leading-relaxed">
+
+                        <p className="text-sm leading-7 text-[#17243A]/70 md:text-base">
                             {project.overview}
                         </p>
-                        <div className="pt-4 border-t border-white/10">
-                            <ul className="space-y-3 font-body text-sm text-white/80">
+
+                        <div className="mt-8 border-t border-[#17243A]/10 pt-6">
+                            <h3 className="mb-5 text-xs font-semibold uppercase tracking-wider text-[#17243A]">
+                                Work Included
+                            </h3>
+
+                            <ul className="space-y-4">
                                 {project.scope.map((item, idx) => (
-                                    <li key={idx} className="flex items-center gap-3">
-                                        <span className="w-1.5 h-1.5 bg-cyan rounded-full shrink-0" />
-                                        {item}
+                                    <li
+                                        key={idx}
+                                        className="flex items-start gap-3 text-sm leading-6 text-[#17243A]/75"
+                                    >
+                                        <CheckCircle2
+                                            size={17}
+                                            className="mt-0.5 shrink-0 text-[#B9852F]"
+                                        />
+                                        <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                     </div>
 
-                    {/* Secondary Gallery Showcase */}
-                    <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {project.gallery.map((img, idx) => (
-                            <div
-                                key={idx}
-                                className="relative aspect-[4/3] bg-[#151c24] border border-white/15 overflow-hidden"
-                            >
-                                <Image
-                                    src={img}
-                                    alt={`${project.title} detail view ${idx + 1}`}
-                                    fill
-                                    className="object-cover hover:scale-105 transition-transform duration-500"
-                                    sizes="(max-width: 768px) 100vw, 35vw"
-                                />
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                    {/* PROJECT GALLERY */}
+                    <div className="lg:col-span-7">
+                        <div className="mb-5 flex items-center justify-between">
+                            <h2 className="font-heading text-xl font-semibold text-[#17243A] md:text-2xl">
+                                Project Gallery
+                            </h2>
+                            <span className="text-xs uppercase tracking-wider text-[#17243A]/45">
+                                Project Images
+                            </span>
+                        </div>
 
-                {/* Final Project CTA Section */}
-                <div className="border border-white/15 bg-[#151c24]/50 p-8 md:p-12 text-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.02]" />
-                    <div className="relative z-10 max-w-xl mx-auto">
-                        <h2 className="font-heading text-2xl md:text-3xl font-medium mb-3">
-                            READY TO START YOUR BUILD?
-                        </h2>
-                        <p className="text-white/60 text-sm font-body mb-6">
-                            Let&apos;s discuss how Thermo Expert can apply this level of precision to your upcoming development.
-                        </p>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            {project.gallery.map((img, idx) => (
+                                <div
+                                    key={idx}
+                                    className="relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]"
+                                >
+                                    <Image
+                                        src={img}
+                                        alt={`${project.title} detail view ${idx + 1}`}
+                                        fill
+                                        className="object-cover transition-transform duration-500 hover:scale-105"
+                                        sizes="(max-width: 768px) 100vw, 35vw"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* PROJECT CTA */}
+                <section className="bg-[#0A1E3D] p-8 text-white md:p-12 lg:p-14">
+                    <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+                        <div className="max-w-2xl">
+                            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5AD45]">
+                                START YOUR PROJECT
+                            </p>
+
+                            <h2 className="font-heading text-2xl font-semibold leading-tight md:text-3xl">
+                                READY TO START YOUR BUILD?
+                            </h2>
+
+                            <p className="mt-4 text-sm leading-7 text-white/65">
+                                Let&apos;s discuss how Thermo Expert can
+                                support your upcoming construction project.
+                            </p>
+                        </div>
+
                         <Link
                             href="/contact"
-                            className="inline-flex items-center justify-center gap-3 bg-cyan text-navy label-technical px-6 py-3.5 font-medium hover:bg-white transition-colors"
+                            className="group inline-flex shrink-0 items-center gap-4 bg-[#E5AD45] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#0A1E3D] transition-colors duration-300 hover:bg-white"
                         >
-                            INITIATE CONSULTATION →
+                            GET IN TOUCH
+                            <ArrowRight
+                                size={17}
+                                className="transition-transform duration-300 group-hover:translate-x-1"
+                            />
                         </Link>
                     </div>
-                </div>
+                </section>
 
             </div>
         </main>

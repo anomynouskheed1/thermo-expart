@@ -1,29 +1,24 @@
-import Header from "@/components/Header";
+
 import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
+import StatsSection from "@/components/StatsSection";
 import ServicesSection from "@/components/ServicesSection";
-import { Marquee } from "@/components/ui/Marquee";
-import { marqueeItems } from "@/lib/marquee";
 import WhyThermoSection from "@/components/WhyThermoSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import FinalCtaSection from "@/components/FinalCtaSection";
 import ProcessSection from "@/components/ProcessSection";
-import Footer from "@/components/Footer";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import FinalCtaSection from "@/components/FinalCtaSection";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <AboutSection />
-        <ServicesSection />
-        <Marquee items={marqueeItems} speed={28} />
-        <WhyThermoSection />
-        <ProjectsSection />
-        <FinalCtaSection />
-        <ProcessSection />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <StatsSection />
+      <ServicesSection />
+      <WhyThermoSection />
+      <ProjectsSection />
+      <ProcessSection />
+      <TestimonialsSection />
+      <FinalCtaSection />
+    </main>
   );
 }

@@ -1,100 +1,129 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/services";
+
+const featuredServiceSlugs = [
+    "residential-construction",
+    "commercial-construction",
+    "renovation-remodeling",
+    "general-construction-works",
+];
+
+const cardDescriptions: Record<string, string> = {
+    "residential-construction": "Build your dream home.",
+    "commercial-construction": "Grow your business.",
+    "renovation-remodeling": "Upgrade your space.",
+    "general-construction-works": "Build with confidence.",
+};
+
+const featuredServices = featuredServiceSlugs
+    .map((slug) => services.find((service) => service.slug === slug))
+    .filter((service): service is (typeof services)[number] => Boolean(service));
 
 export default function ServicesSection() {
     return (
-        <section className="relative bg-navy text-white overflow-hidden py-24 md:py-32">
-            <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-                {/* Header */}
-                <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-end mb-16 md:mb-20">
-                    <div className="max-w-3xl">
-                        <div className="flex items-center gap-4 mb-6">
-                            <span className="h-px w-10 bg-cyan" />
-                            <p className="label-technical text-cyan">OUR SERVICES</p>
-                        </div>
+        <section className="relative bg-[#F5F4EF] py-16 md:py-20 lg:py-24 overflow-hidden">
 
-                        <h2 className="font-heading font-semibold text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-0.04em]">
-                            WHAT WE
-                            <br />
-                            <span className="text-white/40">BUILD.</span>
-                        </h2>
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+
+                {/* SECTION INTRODUCTION */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.65 }}
+                    className="max-w-3xl mb-10 md:mb-12"
+                >
+                    <div className="flex items-center gap-3 mb-4">
+                        <span className="w-9 h-[3px] bg-[#D8A743]" />
+
+                        <p className="text-[#9B7835] text-[10px] md:text-xs font-bold tracking-[0.17em] uppercase">
+                            OUR SERVICES
+                        </p>
                     </div>
 
-                    <Link
-                        href="/services"
-                        className="hidden lg:inline-flex items-center gap-4 label-technical text-white/60 hover:text-cyan transition-colors group"
-                    >
-                        VIEW ALL SERVICES
-                        <span className="text-lg transition-transform duration-300 group-hover:translate-x-2">
-                            →
-                        </span>
-                    </Link>
-                </div>
+                    <h2 className="font-heading font-bold text-[#171D25] text-3xl sm:text-4xl lg:text-[2.8rem] leading-[1.08] tracking-[-0.035em] uppercase mb-4">
+                        ONE CONTRACTOR, FROM FOOTING TO FINAL PUNCH LIST
+                    </h2>
 
-                {/* Card Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                    {services.map((service, i) => (
+                    <p className="text-[#62676D] text-sm md:text-base leading-[1.75] max-w-2xl">
+                        We provide end-to-end construction services with
+                        uncompromising quality and professionalism. Whether
+                        it's a home, office or commercial project, we are here
+                        to build it right.
+                    </p>
+                </motion.div>
+
+                {/* FOUR SERVICE CARDS */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+
+                    {featuredServices.map((service, index) => (
                         <motion.div
                             key={service.slug}
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-60px" }}
-                            transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{
+                                duration: 0.55,
+                                delay: index * 0.1,
+                            }}
+                            className="h-full"
                         >
                             <Link
                                 href={`/services/${service.slug}`}
-                                className="group relative block border border-white/15 bg-[#0d1826] hover:border-cyan/50 transition-colors duration-500 overflow-hidden"
+                                className="group flex flex-col h-full bg-white border border-[#E8E6E0] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden rounded-sm"
                             >
-                                {/* Image */}
-                                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#151c24]">
+
+                                {/* SERVICE IMAGE */}
+                                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E8E8E5]">
+
                                     <Image
                                         src={service.image}
                                         alt={service.title}
                                         fill
-                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                     />
-                                    <div className="absolute inset-0 bg-navy/10 group-hover:bg-navy/0 transition-colors duration-500" />
 
-                                    {/* Number over image */}
-                                    <span className="absolute top-4 left-4 md:top-5 md:left-5 font-heading text-sm text-white/90 bg-navy/60 backdrop-blur-sm border border-white/20 px-3 py-1.5">
-                                        {service.number}
-                                    </span>
                                 </div>
 
-                                {/* Content */}
-                                <div className="p-6 md:p-8">
-                                    <h3 className="font-heading font-medium text-2xl md:text-3xl tracking-[-0.02em] mb-3 group-hover:text-cyan transition-colors duration-300">
-                                        {service.title.toUpperCase()}
+                                {/* SERVICE DETAILS */}
+                                <div className="flex flex-col flex-1 p-5 md:p-5 lg:p-4 xl:p-5">
+
+                                    <h3 className="font-heading font-bold text-[#18202B] text-base md:text-lg leading-snug uppercase mb-2 group-hover:text-[#1E5FA8] transition-colors">
+                                        {service.title}
                                     </h3>
-                                    <p className="text-white/60 font-body text-sm md:text-base leading-relaxed mb-6 max-w-lg">
-                                        {service.description}
+
+                                    <p className="text-[#62676D] text-sm leading-relaxed mb-5">
+                                        {cardDescriptions[service.slug]}
                                     </p>
 
-                                    <div className="flex items-center gap-3 label-technical text-white/70 group-hover:text-cyan transition-colors duration-300">
-                                        EXPLORE
-                                        <span className="transition-transform duration-300 group-hover:translate-x-2">
-                                            →
-                                        </span>
+                                    <div className="mt-auto flex items-center gap-2 text-[#18202B] text-xs font-bold group-hover:text-[#1E5FA8] transition-colors">
+
+                                        Learn More
+
+                                        <ArrowRight
+                                            size={15}
+                                            className="transition-transform duration-300 group-hover:translate-x-1"
+                                        />
+
                                     </div>
+
                                 </div>
+
                             </Link>
                         </motion.div>
                     ))}
+
                 </div>
 
-                <Link
-                    href="/services"
-                    className="lg:hidden mt-10 inline-flex items-center gap-4 label-technical text-white/60 hover:text-cyan transition-colors"
-                >
-                    VIEW ALL SERVICES
-                    <span>→</span>
-                </Link>
             </div>
+
         </section>
     );
 }

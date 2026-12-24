@@ -1,250 +1,223 @@
 
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { projects } from "@/lib/projects";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-const SLIDE_DURATION = 2000;
-const TRANSITION_DURATION = 1.2;
+const slides = [
+    {
+        title: "BUILDING SPACES.",
+        description:
+            "Creating quality spaces for living, working and growing. We bring your vision to life through reliable construction and professional workmanship.",
+    },
+    {
+        title: "BUILT ON TRUST.\nBUILT TO LAST.",
+        description:
+            "From the first foundation to the final finishing, we deliver construction solutions designed around quality, durability and your vision.",
+    },
+];
 
-const titleText = "BUILDING SPACES.";
+const HOLD_DURATION = 5000;
+const TYPING_SPEED = 65;
+const DELETING_SPEED = 35;
 
 export default function Hero() {
-    const project =
-        projects.find((p) => p.slug === "house-renovation") ?? projects[0];
+    const [currentSlide, setCurrentSlide] = useState(0);
+    const [typedText, setTypedText] = useState("");
+    const [animationKey, setAnimationKey] = useState(0);
 
-    const images = [project.image, ...project.gallery];
-    const total = images.length;
-
-    const [index, setIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
-
-    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-    const goTo = useCallback(
-        (next: number) => {
-            setIndex(((next % total) + total) % total);
-        },
-        [total]
-    );
-
-    const goNext = useCallback(() => {
-        goTo(index + 1);
-    }, [goTo, index]);
-
-    const goPrev = useCallback(() => {
-        goTo(index - 1);
-    }, [goTo, index]);
-
+    // TYPE, HOLD, DELETE, THEN MOVE TO THE NEXT TEXT
     useEffect(() => {
-        if (isPaused || total <= 1) return;
+        let timeout: ReturnType<typeof setTimeout>;
+        let cancelled = false;
 
-        timerRef.current = setInterval(() => {
-            setIndex((prev) => (prev + 1) % total);
-        }, SLIDE_DURATION);
+        const typeText = (slideIndex: number, position: number) => {
+            if (cancelled) return;
 
-        return () => {
-            if (timerRef.current) {
-                clearInterval(timerRef.current);
-                timerRef.current = null;
+            const title = slides[slideIndex].title;
+            setTypedText(title.slice(0, position));
+
+            if (position < title.length) {
+                timeout = setTimeout(
+                    () => typeText(slideIndex, position + 1),
+                    TYPING_SPEED
+                );
+            } else {
+                timeout = setTimeout(
+                    () => deleteText(slideIndex, title.length),
+                    HOLD_DURATION
+                );
             }
         };
-    }, [isPaused, total]);
 
-    const nextIndex = (index + 1) % total;
+        const deleteText = (slideIndex: number, position: number) => {
+            if (cancelled) return;
+
+            const title = slides[slideIndex].title;
+            setTypedText(title.slice(0, position));
+
+            if (position > 0) {
+                timeout = setTimeout(
+                    () => deleteText(slideIndex, position - 1),
+                    DELETING_SPEED
+                );
+            } else {
+                const nextSlide = (slideIndex + 1) % slides.length;
+
+                setCurrentSlide(nextSlide);
+
+                timeout = setTimeout(
+                    () => typeText(nextSlide, 1),
+                    250
+                );
+            }
+        };
+
+        setTypedText("");
+        typeText(currentSlide, 1);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timeout);
+        };
+    }, [animationKey]);
+
+    const handleSlideChange = (index: number) => {
+        setCurrentSlide(index);
+        setTypedText("");
+        setAnimationKey((previous) => previous + 1);
+    };
+
+    const slide = slides[currentSlide];
 
     return (
-        <section className="relative w-full bg-navy overflow-hidden pt-36 md:pt-40 pb-12">
-            {/* Subtle background grid */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px)] bg-[size:6rem_full] pointer-events-none" />
+        <section className="relative w-full min-h-[720px] lg:min-h-[760px] pt-[76px] lg:pt-[86px] overflow-hidden bg-[#102D50]">
 
-            <div className="mx-auto max-w-[1600px] px-6 lg:px-12 relative">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* PERMANENT HERO IMAGE */}
+            <div className="absolute inset-0">
+                <Image
+                    src="/images/hero.png"
+                    alt="Thermo Expert construction professional inspecting a completed residential bungalow"
+                    fill
+                    priority
+                    quality={95}
+                    sizes="100vw"
+                    className="object-cover object-[62%_center] lg:object-center"
+                />
+            </div>
 
-                    {/* =========================
-                        LEFT — HERO INTRODUCTION
-                    ========================== */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                            duration: 0.7,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="lg:col-span-5 text-white relative"
-                    >
-                        {/* Soft glow */}
-                        <div
-                            className="absolute -left-28 -top-28 w-[380px] h-[380px] rounded-full pointer-events-none"
-                            style={{
-                                background:
-                                    "radial-gradient(circle, rgba(59,180,229,0.12) 0%, rgba(59,180,229,0.04) 45%, transparent 70%)",
-                                filter: "blur(12px)",
-                            }}
-                        />
+            {/* NAVY GRADIENT */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/95 via-[#0B2545]/75 to-[#0B2545]/10" />
 
-                        <div className="relative z-10">
+            {/* MOBILE OVERLAY */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/50 via-transparent to-[#0B2545]/10 lg:hidden" />
 
-                            {/* Eyebrow */}
-                            <div className="flex items-center gap-3 mb-4">
-                                <span className="h-px w-7 bg-cyan" />
+            {/* BLUE ACCENT */}
+            <div className="absolute left-0 bottom-0 w-28 h-[4px] bg-[#1768B3]" />
 
-                                <p className="label-technical text-cyan text-[10px] sm:text-xs tracking-[0.18em]">
-                                    THERMO EXPERT CONSTRUCTION
-                                </p>
-                            </div>
+            {/* HERO CONTENT */}
+            <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 min-h-[644px] lg:min-h-[674px] flex items-center">
 
+                <div className="w-full max-w-[690px] py-20 lg:py-24">
 
-                            {/* Hero Heading — Letter-by-Letter Wave */}
-                            <motion.h1
-                                className="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] leading-[1.05] tracking-[-0.025em] mb-6 max-w-lg whitespace-nowrap"
-                                initial="initial"
-                                animate="animate"
-                                variants={{
-                                    initial: {},
-                                    animate: {
-                                        transition: {
-                                            staggerChildren: 0.07,
-                                            delayChildren: 0.15,
-                                            repeat: Infinity,
-                                            repeatDelay: 4,
-                                        },
-                                    },
-                                }}
-                            >
-                                {titleText.split("").map((char, i) => (
-                                    <motion.span
-                                        key={`${char}-${i}`}
-                                        className="inline-block"
-                                        variants={{
-                                            initial: {
-                                                y: 0,
-                                                color: "#FFFFFF",
-                                            },
-                                            animate: {
-                                                y: [0, -10, 0],
-                                                color: [
-                                                    "#FFFFFF",
-                                                    "#3BB4E5",
-                                                    "#FFFFFF",
-                                                ],
-                                                transition: {
-                                                    duration: 0.55,
-                                                    ease: [0.22, 1, 0.36, 1],
-                                                },
-                                            },
-                                        }}
-                                    >
-                                        {char === " " ? "\u00A0" : char}
-                                    </motion.span>
-                                ))}
-                            </motion.h1>
+                    {/* FIXED EYEBROW */}
+                    <div className="flex items-center gap-3 mb-7">
+                        <span className="w-9 h-[2px] bg-[#4AA8E8]" />
 
-
-                            {/* Supporting Copy */}
-                            <p className="text-white/65 italic font-body text-sm sm:text-[15px] lg:text-base leading-[1.7] max-w-md mb-10">
-                                We bring together construction expertise,
-                                thoughtful design, and quality workmanship to
-                                create spaces built for living, working, and
-                                growing.
-                            </p>
-
-                            {/* CTA */}
-                            <div>
-                                <Link
-                                    href="/our-work"
-                                    className="group label-technical inline-flex items-center gap-3 bg-cyan text-navy px-5 py-3 text-[11px] sm:text-xs hover:bg-white transition-colors"
-                                >
-                                    EXPLORE OUR WORK
-
-                                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                                        →
-                                    </span>
-                                </Link>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* =========================
-                        RIGHT — PROJECT SLIDESHOW
-                    ========================== */}
-                    <div
-                        className="lg:col-span-7 relative"
-                        onMouseEnter={() => setIsPaused(true)}
-                        onMouseLeave={() => setIsPaused(false)}
-                    >
-                        {/* Image Frame */}
-                        <div className="relative w-full aspect-[16/10] lg:aspect-[17/10] overflow-hidden border border-white/10 bg-[#0d1826]">
-
-                            <AnimatePresence mode="sync">
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{
-                                        duration: TRANSITION_DURATION,
-                                        ease: "easeInOut",
-                                    }}
-                                    className="absolute inset-0"
-                                >
-                                    <Image
-                                        src={images[index]}
-                                        alt={`${project.title} — photo ${index + 1
-                                            } of ${total}`}
-                                        fill
-                                        priority={index === 0}
-                                        className="object-cover"
-                                        sizes="(max-width: 1024px) 100vw, 60vw"
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
-
-                            {/* Bottom image gradient */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent pointer-events-none" />
-                        </div>
-
-                        {/* Navigation BELOW image */}
-                        <div className="flex items-center justify-between pt-2">
-
-                            {/* Previous */}
-                            <button
-                                onClick={goPrev}
-                                aria-label="Previous photo"
-                                className="group flex items-center justify-center w-9 h-9 border border-white/15 text-white/60 hover:border-cyan hover:text-cyan transition-colors"
-                            >
-                                <ChevronLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                            </button>
-
-                            {/* Next */}
-                            <button
-                                onClick={goNext}
-                                aria-label="Next photo"
-                                className="group flex items-center justify-center w-9 h-9 border border-white/15 text-white/60 hover:border-cyan hover:text-cyan transition-colors"
-                            >
-                                <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                            </button>
-                        </div>
-
-                        {/* Preload next image */}
-                        {total > 1 && (
-                            <div className="hidden">
-                                <Image
-                                    src={images[nextIndex]}
-                                    alt=""
-                                    width={1}
-                                    height={1}
-                                    loading="eager"
-                                />
-                            </div>
-                        )}
+                        <p className="text-[#8CC9F5] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+                            THERMO EXPERT CONSTRUCTION & ENGINEERING
+                        </p>
                     </div>
+
+                    {/* TYPEWRITER HEADLINE */}
+                    <h1
+                        aria-label={slide.title.replace("\n", " ")}
+                        className="font-heading font-extrabold text-white text-[clamp(2.8rem,6vw,5.6rem)] leading-[1.02] tracking-[-0.045em] whitespace-pre-line min-h-[2.1em] mb-7"
+                    >
+                        {typedText}
+
+                        <motion.span
+                            aria-hidden="true"
+                            animate={{ opacity: [1, 0, 1] }}
+                            transition={{
+                                duration: 0.8,
+                                repeat: Infinity,
+                            }}
+                            className="inline-block w-[3px] sm:w-[4px] h-[0.8em] bg-[#4AA8E8] ml-1 align-middle"
+                        />
+                    </h1>
+
+                    {/* CHANGING DESCRIPTION */}
+                    <motion.p
+                        key={currentSlide}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45 }}
+                        className="text-white/85 font-body text-sm sm:text-base lg:text-lg leading-[1.8] max-w-[530px] mb-9 min-h-[110px]"
+                    >
+                        {slide.description}
+                    </motion.p>
+
+                    {/* FIXED CALL TO ACTION BUTTONS */}
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+
+                        <Link
+                            href="/services"
+                            className="group inline-flex items-center gap-3 bg-[#1768B3] hover:bg-[#0F5799] text-white px-5 sm:px-7 py-4 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
+                        >
+                            EXPLORE OUR SERVICES
+
+                            <ArrowRight
+                                size={17}
+                                className="transition-transform duration-300 group-hover:translate-x-1"
+                            />
+                        </Link>
+
+                        <Link
+                            href="/our-work"
+                            className="group inline-flex items-center gap-3 border border-white/70 hover:border-white hover:bg-white text-white hover:text-[#102D50] px-5 sm:px-7 py-4 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
+                        >
+                            VIEW OUR PROJECTS
+
+                            <ArrowUpRight
+                                size={16}
+                                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                        </Link>
+
+                    </div>
+
+                    {/* SLIDE INDICATORS */}
+                    <div className="flex items-center gap-3 mt-14">
+
+                        {slides.map((item, index) => (
+                            <button
+                                key={index}
+                                type="button"
+                                onClick={() => handleSlideChange(index)}
+                                aria-label={`Show slide ${index + 1}`}
+                                aria-current={
+                                    currentSlide === index ? "true" : undefined
+                                }
+                                className={`relative h-[4px] transition-all duration-300 ${currentSlide === index
+                                        ? "w-12 bg-[#4AA8E8]"
+                                        : "w-5 bg-white/50 hover:bg-white"
+                                    }`}
+                            />
+                        ))}
+
+                        <span className="ml-2 text-white/60 text-[10px] tracking-[0.2em] font-semibold">
+                            0{currentSlide + 1} / 02
+                        </span>
+
+                    </div>
+
                 </div>
             </div>
+
         </section>
     );
 }

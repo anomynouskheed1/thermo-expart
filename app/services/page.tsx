@@ -1,80 +1,106 @@
+
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/services";
 
 export default function ServicesPage() {
     return (
-        <main className="min-h-screen bg-[#F6F6F3] text-[#111622] py-24 md:py-32 relative overflow-hidden">
-            {/* Subtle background structural grid */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+        <main className="relative min-h-screen overflow-hidden bg-[#F8F8F6] py-28 text-[#17243A] md:py-32">
+
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#17243A06_1px,transparent_1px),linear-gradient(to_bottom,#17243A06_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
             <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
-                {/* Section Header */}
-                <div className="mb-20 pb-8 border-b border-neutral-300">
-                    <div className="flex items-center gap-3 mb-4">
-                        <span className="h-px w-8 bg-neutral-500" />
-                        <p className="font-mono text-neutral-500 text-xs tracking-widest uppercase">
+                {/* PAGE INTRODUCTION */}
+                <section className="mb-12 border-b border-[#17243A]/10 pb-10 md:mb-16 md:pb-12">
+                    <div className="mb-5 flex items-center gap-3">
+                        <span className="h-px w-8 bg-[#E5AD45]" />
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B9852F]">
                             OUR CAPABILITIES
                         </p>
                     </div>
-                    <h1 className="font-heading font-semibold text-3xl md:text-4xl lg:text-[3.5rem] leading-[1.05] tracking-[-0.03em] text-[#111622]">
-                        OUR <br />
-                        <span className="text-neutral-400">SERVICES.</span>
-                    </h1>
-                </div>
 
-                {/* Services Grid with Images */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {services.map((service, index) => (
-                        <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            className="group relative bg-[#F0F0EC] border border-neutral-300 overflow-hidden flex flex-col justify-between hover:border-neutral-900 transition-colors duration-300 shadow-sm"
-                        >
-                            {/* Concrete accent line on hover */}
-                            <span className="absolute top-0 left-0 h-[2px] w-0 bg-neutral-900 transition-all duration-500 group-hover:w-full z-10" />
+                    <div className="grid items-end gap-6 lg:grid-cols-2">
+                        <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+                            OUR
+                            <br />
+                            <span className="text-[#B9852F]">SERVICES.</span>
+                        </h1>
 
-                            {/* Service Image Container */}
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-200 border-b border-neutral-300">
-                                <Image
-                                    src={service.image}
-                                    alt={service.title}
-                                    fill
-                                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                />
-                                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
+                        <p className="max-w-xl text-sm leading-7 text-[#17243A]/70 md:text-base lg:ml-auto">
+                            Explore the construction services offered by
+                            Thermo Expert Construction Company Ltd, covering
+                            residential, commercial and other building
+                            projects.
+                        </p>
+                    </div>
+                </section>
 
-                                <div className="absolute top-4 left-4">
-                                    <span className="px-2.5 py-1 bg-[#F6F6F3]/90 backdrop-blur-md border border-neutral-300 text-[10px] uppercase tracking-widest font-mono text-neutral-800">
-                                        //0{index + 1}
-                                    </span>
+                {/* SERVICES GRID */}
+                <section>
+                    <div className="mb-8 flex items-center justify-between">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#17243A]/55">
+                            WHAT WE DO
+                        </p>
+                        <span className="h-px flex-1 ml-5 bg-[#17243A]/10" />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {services.map((service, index) => (
+                            <Link
+                                key={service.slug}
+                                href={`/services/${service.slug}`}
+                                className="group flex flex-col overflow-hidden border border-[#17243A]/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#B9852F]/50 hover:shadow-lg"
+                            >
+                                {/* IMAGE */}
+                                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8E8E3]">
+                                    <Image
+                                        src={service.image}
+                                        alt={service.title}
+                                        fill
+                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                    />
+
+                                    <div className="absolute inset-0 bg-[#0A1E3D]/10 transition-colors duration-500 group-hover:bg-transparent" />
+
+                                    <div className="absolute left-4 top-4">
+                                        <span className="border border-white/40 bg-[#0A1E3D]/80 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-white backdrop-blur-sm">
+                                            0{index + 1}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Content Details */}
-                            <div className="p-6 md:p-8 flex flex-col flex-grow justify-between bg-[#F6F6F3]">
-                                <div>
-                                    {/* Service Card Header in Navy */}
-                                    <h3 className="font-heading font-medium text-xl md:text-2xl text-[#111622] mb-3 tracking-tight group-hover:text-neutral-600 transition-colors duration-300">
-                                        {service.title}
-                                    </h3>
-                                    <p className="text-neutral-600 text-xs md:text-sm font-body leading-relaxed line-clamp-3 mb-6">
-                                        {service.description}
-                                    </p>
-                                </div>
+                                {/* CONTENT */}
+                                <div className="flex flex-grow flex-col justify-between p-6 md:p-7">
+                                    <div>
+                                        <h2 className="mb-3 font-heading text-xl font-semibold tracking-tight text-[#17243A] transition-colors duration-300 group-hover:text-[#B9852F] md:text-2xl">
+                                            {service.title}
+                                        </h2>
 
-                                <div className="pt-6 border-t border-neutral-200 flex items-center justify-between text-xs font-mono text-neutral-500">
-                                    <span className="group-hover:text-neutral-900 transition-colors">VIEW DETAILS</span>
-                                    <span className="flex items-center justify-center w-8 h-8 border border-neutral-300 bg-neutral-100 text-neutral-900 transition-all duration-300 group-hover:bg-neutral-900 group-hover:border-neutral-900 group-hover:text-white">
-                                        →
-                                    </span>
+                                        <p className="line-clamp-3 text-sm leading-7 text-[#17243A]/65">
+                                            {service.description}
+                                        </p>
+                                    </div>
+
+                                    <div className="mt-7 flex items-center justify-between border-t border-[#17243A]/10 pt-5">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-[#17243A]/65 transition-colors group-hover:text-[#B9852F]">
+                                            Explore service
+                                        </span>
+
+                                        <span className="flex h-9 w-9 items-center justify-center border border-[#17243A]/15 text-[#17243A] transition-all duration-300 group-hover:border-[#E5AD45] group-hover:bg-[#E5AD45]">
+                                            <ArrowRight
+                                                size={16}
+                                                className="transition-transform duration-300 group-hover:translate-x-1"
+                                            />
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
 
             </div>
         </main>
