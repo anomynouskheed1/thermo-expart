@@ -20,7 +20,7 @@ export const services: Service[] = [
             "Professional construction works for quality residential and commercial buildings, from groundwork through completion.",
         description:
             "Professional construction works for quality residential and commercial buildings, from groundwork through completion.",
-        image: "/images/services/building-construction.png",
+        image: "/images/projects/12.jpeg",
         features: [
             "Groundwork and foundation works",
             "Structural build and framing",
@@ -38,7 +38,7 @@ export const services: Service[] = [
             "Construction of homes and residential developments with careful attention to quality, detail and lasting results.",
         description:
             "Construction of homes and residential developments with careful attention to quality, detail and lasting results.",
-        image: "/images/services/residential-construction.png",
+        image: "/images/projects/2.jpeg",
         features: [
             "New home construction",
             "Residential estate development",
@@ -56,7 +56,7 @@ export const services: Service[] = [
             "Construction solutions for commercial spaces, business premises and developments built for practical use and long-term value.",
         description:
             "Construction solutions for commercial spaces, business premises and developments built for practical use and long-term value.",
-        image: "/images/services/commercial-construction.png",
+        image: "/images/projects/9.jpeg",
         features: [
             "Commercial premises construction",
             "Business and retail spaces",
@@ -74,7 +74,7 @@ export const services: Service[] = [
             "Transforming existing buildings through renovation, remodeling and carefully executed improvement works.",
         description:
             "Transforming existing buildings through renovation, remodeling and carefully executed improvement works.",
-        image: "/images/services/renovation-remodeling.png",
+        image: "/images/projects/18.jpeg",
         features: [
             "Building renovation and upgrades",
             "Interior and exterior remodeling",
@@ -92,7 +92,7 @@ export const services: Service[] = [
             "Reliable construction execution covering a range of building, finishing and site works.",
         description:
             "Reliable construction execution covering a range of building, finishing and site works.",
-        image: "/images/services/general-construction-works.png",
+        image: "/images/projects/7.jpeg",
         features: [
             "General building works",
             "Site preparation and finishing",
