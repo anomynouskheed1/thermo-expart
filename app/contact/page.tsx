@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import { services } from "@/lib/services";
 
-const PHONE_NUMBER = "0717803558";
-const WHATSAPP_NUMBER = "254717803558";
+const PHONE_NUMBER = "0712751998";
+const WHATSAPP_NUMBER = "254712751998";
 const EMAIL_ADDRESS = "eminencecleanin@gmail.com";
 
 export default function ContactPage() {

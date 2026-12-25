@@ -18,7 +18,7 @@ export default function AboutSection() {
                 >
                     <div className="relative aspect-[4/5] w-full max-w-[520px]">
                         <Image
-                            src="/images/about.jpg"
+                            src="/images/about.png"
                             alt="Thermo Expert construction team at a building site"
                             fill
                             className="object-cover"

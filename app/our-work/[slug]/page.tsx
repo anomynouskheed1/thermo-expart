@@ -1,4 +1,5 @@
 
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +17,56 @@ interface PageProps {
     params: Promise<{ slug: string }>;
 }
 
+const BASE_URL = "https://thermo-expert.com";
+
+export async function generateMetadata({
+    params,
+}: PageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const project = projects.find((p) => p.slug === slug);
+
+    if (!project) {
+        return {
+            title: "Project Not Found",
+            robots: {
+                index: false,
+                follow: false,
+            },
+        };
+    }
+
+    const title = `${project.title} | Construction Project in ${project.location}`;
+    const description = `${project.description} View project details, scope of work and photographs by Thermo Expert Construction Company Ltd.`;
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/our-work/${project.slug}`,
+        },
+        openGraph: {
+            title: `${project.title} | Thermo Expert Construction`,
+            description,
+            url: `${BASE_URL}/our-work/${project.slug}`,
+            type: "article",
+            images: [
+                {
+                    url: project.image,
+                    width: 1200,
+                    height: 630,
+                    alt: `${project.title} - Thermo Expert Construction`,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [project.image],
+        },
+    };
+}
+
 export default async function ProjectDetailPage({ params }: PageProps) {
     const { slug } = await params;
     const project = projects.find((p) => p.slug === slug);
@@ -24,11 +75,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         notFound();
     }
 
+    const galleryImages = project.gallery.filter(
+        (image) => image !== project.image
+    );
+
     return (
-        <main className="min-h-screen bg-[#F8F8F6] pb-24 pt-28 text-[#17243A] md:pt-32">
+        <main className="min-h-screen bg-[#F8F8F6] pb-24 pt-28 text-[#17243A]">
             <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
 
-                {/* BACK LINK */}
                 <div className="mb-10">
                     <Link
                         href="/our-work"
@@ -42,7 +96,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </Link>
                 </div>
 
-                {/* PROJECT INTRODUCTION */}
                 <section className="mb-12 border-b border-[#17243A]/10 pb-10 md:mb-14 md:pb-12">
                     <div className="mb-5 flex items-center gap-3">
                         <span className="h-px w-8 bg-[#E5AD45]" />
@@ -62,7 +115,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* PROJECT INFORMATION */}
                 <section className="mb-14 grid grid-cols-2 gap-7 border-b border-[#17243A]/10 pb-10 md:grid-cols-4 md:gap-6">
                     <div>
                         <div className="mb-3 flex items-center gap-2 text-[#B9852F]">
@@ -71,7 +123,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                                 Location
                             </span>
                         </div>
-                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
+                        <p className="text-sm font-semibold md:text-base">
                             {project.location || "Not specified"}
                         </p>
                     </div>
@@ -83,7 +135,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                                 Project Type
                             </span>
                         </div>
-                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
+                        <p className="text-sm font-semibold md:text-base">
                             {project.category}
                         </p>
                     </div>
@@ -107,18 +159,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                                 Timeline
                             </span>
                         </div>
-                        <p className="text-sm font-semibold text-[#17243A] md:text-base">
-                            {project.year || "2026"}
+                        <p className="text-sm font-semibold md:text-base">
+                            {project.year || "Not specified"}
                         </p>
                     </div>
                 </section>
 
-                {/* MAIN PROJECT IMAGE */}
                 <section className="mb-16 md:mb-20">
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E8E8E3] md:aspect-[21/9]">
                         <Image
                             src={project.image}
-                            alt={project.title}
+                            alt={`${project.title} featured project photograph`}
                             fill
                             priority
                             className="object-cover"
@@ -127,10 +178,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* PROJECT OVERVIEW AND GALLERY */}
-                <section className="mb-20 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-
-                    {/* PROJECT OVERVIEW */}
+                <section className="mb-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-5">
                         <div className="mb-5 flex items-center gap-3">
                             <span className="h-px w-7 bg-[#E5AD45]" />
@@ -148,7 +196,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         </p>
 
                         <div className="mt-8 border-t border-[#17243A]/10 pt-6">
-                            <h3 className="mb-5 text-xs font-semibold uppercase tracking-wider text-[#17243A]">
+                            <h3 className="mb-5 text-xs font-semibold uppercase tracking-wider">
                                 Work Included
                             </h3>
 
@@ -169,29 +217,34 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         </div>
                     </div>
 
-                    {/* PROJECT GALLERY */}
                     <div className="lg:col-span-7">
-                        <div className="mb-5 flex items-center justify-between">
-                            <h2 className="font-heading text-xl font-semibold text-[#17243A] md:text-2xl">
-                                Project Gallery
-                            </h2>
-                            <span className="text-xs uppercase tracking-wider text-[#17243A]/45">
-                                Project Images
+                        <div className="mb-6 flex items-center justify-between border-b border-[#17243A]/10 pb-5">
+                            <div>
+                                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#B9852F]">
+                                    PROJECT PHOTOGRAPHS
+                                </p>
+                                <h2 className="font-heading text-xl font-semibold md:text-2xl">
+                                    Project Gallery
+                                </h2>
+                            </div>
+
+                            <span className="text-xs text-[#17243A]/50">
+                                {galleryImages.length + 1} Images
                             </span>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            {project.gallery.map((img, idx) => (
+                            {galleryImages.map((img, idx) => (
                                 <div
-                                    key={idx}
-                                    className="relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]"
+                                    key={img}
+                                    className="group relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]"
                                 >
                                     <Image
                                         src={img}
-                                        alt={`${project.title} detail view ${idx + 1}`}
+                                        alt={`${project.title} project photograph ${idx + 2}`}
                                         fill
-                                        className="object-cover transition-transform duration-500 hover:scale-105"
-                                        sizes="(max-width: 768px) 100vw, 35vw"
+                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                        sizes="(max-width: 640px) 100vw, 35vw"
                                     />
                                 </div>
                             ))}
@@ -199,7 +252,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* PROJECT CTA */}
                 <section className="bg-[#0A1E3D] p-8 text-white md:p-12 lg:p-14">
                     <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                         <div className="max-w-2xl">

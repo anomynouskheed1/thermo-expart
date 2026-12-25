@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -29,7 +29,8 @@ export default function Hero() {
     const [typedText, setTypedText] = useState("");
     const [animationKey, setAnimationKey] = useState(0);
 
-    // TYPE, HOLD, DELETE, THEN MOVE TO THE NEXT TEXT
+    const shouldReduceMotion = useReducedMotion();
+
     useEffect(() => {
         let timeout: ReturnType<typeof setTimeout>;
         let cancelled = false;
@@ -93,11 +94,23 @@ export default function Hero() {
 
     const slide = slides[currentSlide];
 
-    return (
-        <section className="relative w-full min-h-[720px] lg:min-h-[760px] pt-[76px] lg:pt-[86px] overflow-hidden bg-[#102D50]">
+    const entranceTransition = shouldReduceMotion
+        ? { duration: 0 }
+        : { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const };
 
-            {/* PERMANENT HERO IMAGE */}
-            <div className="absolute inset-0">
+    return (
+        <section className="relative w-full min-h-[820px] sm:min-h-[760px] lg:min-h-[760px] pt-[76px] lg:pt-[86px] overflow-hidden bg-[#102D50]">
+
+            {/* HERO IMAGE */}
+            <motion.div
+                className="absolute inset-0"
+                initial={{ scale: shouldReduceMotion ? 1 : 1.06 }}
+                animate={{ scale: 1 }}
+                transition={{
+                    duration: shouldReduceMotion ? 0 : 1.4,
+                    ease: [0.22, 1, 0.36, 1],
+                }}
+            >
                 <Image
                     src="/images/hero.png"
                     alt="Thermo Expert construction professional inspecting a completed residential bungalow"
@@ -105,68 +118,109 @@ export default function Hero() {
                     priority
                     quality={95}
                     sizes="100vw"
-                    className="object-cover object-[62%_center] lg:object-center"
+                    className="object-cover object-[68%_32%] sm:object-[62%_center] lg:object-center"
                 />
-            </div>
+            </motion.div>
 
-            {/* NAVY GRADIENT */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/95 via-[#0B2545]/75 to-[#0B2545]/10" />
+            {/* DESKTOP NAVY GRADIENT */}
+            <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#0B2545]/95 via-[#0B2545]/75 to-[#0B2545]/10" />
 
-            {/* MOBILE OVERLAY */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/50 via-transparent to-[#0B2545]/10 lg:hidden" />
+            {/* MOBILE IMAGE VISIBILITY + BOTTOM TEXT CONTRAST */}
+            <div className="absolute inset-0 lg:hidden bg-gradient-to-b from-[#0B2545]/5 via-[#0B2545]/10 to-[#0B2545]/95" />
 
-            {/* BLUE ACCENT */}
+            {/* MOBILE SIDE CONTRAST */}
+            <div className="absolute inset-0 lg:hidden bg-gradient-to-r from-[#0B2545]/35 via-transparent to-transparent" />
+
+            {/* DESKTOP ACCENT */}
             <div className="absolute left-0 bottom-0 w-28 h-[4px] bg-[#1768B3]" />
 
             {/* HERO CONTENT */}
-            <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 min-h-[644px] lg:min-h-[674px] flex items-center">
+            <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16 min-h-[744px] sm:min-h-[684px] lg:min-h-[674px] flex items-end lg:items-center">
 
-                <div className="w-full max-w-[690px] py-20 lg:py-24">
+                <div className="w-full max-w-[690px] pt-[285px] pb-12 sm:pt-[230px] sm:pb-16 lg:py-24">
 
-                    {/* FIXED EYEBROW */}
-                    <div className="flex items-center gap-3 mb-7">
+                    {/* EYEBROW */}
+                    <motion.div
+                        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            ...entranceTransition,
+                            delay: shouldReduceMotion ? 0 : 0.15,
+                        }}
+                        className="flex items-center gap-3 mb-6 sm:mb-7"
+                    >
                         <span className="w-9 h-[2px] bg-[#4AA8E8]" />
 
-                        <p className="text-[#8CC9F5] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+                        <p className="text-[#8CC9F5] text-[9px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase">
                             THERMO EXPERT CONSTRUCTION & ENGINEERING
                         </p>
-                    </div>
+                    </motion.div>
 
                     {/* TYPEWRITER HEADLINE */}
-                    <h1
+                    <motion.h1
+                        key={currentSlide}
                         aria-label={slide.title.replace("\n", " ")}
-                        className="font-heading font-extrabold text-white text-[clamp(2.8rem,6vw,5.6rem)] leading-[1.02] tracking-[-0.045em] whitespace-pre-line min-h-[2.1em] mb-7"
+                        initial={{
+                            opacity: 0,
+                            y: shouldReduceMotion ? 0 : 24,
+                        }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            ...entranceTransition,
+                            delay: shouldReduceMotion ? 0 : 0.25,
+                        }}
+                        className="font-heading font-extrabold text-white text-[clamp(2.7rem,6vw,5.6rem)] leading-[1.02] tracking-[-0.045em] whitespace-pre-line min-h-[2.1em] mb-5 sm:mb-7"
                     >
                         {typedText}
 
                         <motion.span
                             aria-hidden="true"
-                            animate={{ opacity: [1, 0, 1] }}
+                            animate={
+                                shouldReduceMotion
+                                    ? { opacity: 1 }
+                                    : { opacity: [1, 0, 1] }
+                            }
                             transition={{
                                 duration: 0.8,
-                                repeat: Infinity,
+                                repeat: shouldReduceMotion ? 0 : Infinity,
                             }}
                             className="inline-block w-[3px] sm:w-[4px] h-[0.8em] bg-[#4AA8E8] ml-1 align-middle"
                         />
-                    </h1>
+                    </motion.h1>
 
                     {/* CHANGING DESCRIPTION */}
                     <motion.p
-                        key={currentSlide}
-                        initial={{ opacity: 0, y: 8 }}
+                        key={`description-${currentSlide}`}
+                        initial={{
+                            opacity: 0,
+                            y: shouldReduceMotion ? 0 : 14,
+                        }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.45 }}
-                        className="text-white/85 font-body text-sm sm:text-base lg:text-lg leading-[1.8] max-w-[530px] mb-9 min-h-[110px]"
+                        transition={{
+                            duration: shouldReduceMotion ? 0 : 0.55,
+                            delay: shouldReduceMotion ? 0 : 0.15,
+                        }}
+                        className="text-white/85 font-body text-sm sm:text-base lg:text-lg leading-[1.8] max-w-[530px] mb-7 sm:mb-9 min-h-[110px]"
                     >
                         {slide.description}
                     </motion.p>
 
-                    {/* FIXED CALL TO ACTION BUTTONS */}
-                    <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-
+                    {/* CALL TO ACTION BUTTONS */}
+                    <motion.div
+                        initial={{
+                            opacity: 0,
+                            y: shouldReduceMotion ? 0 : 18,
+                        }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            ...entranceTransition,
+                            delay: shouldReduceMotion ? 0 : 0.35,
+                        }}
+                        className="flex flex-wrap items-center gap-3 sm:gap-4"
+                    >
                         <Link
                             href="/services"
-                            className="group inline-flex items-center gap-3 bg-[#1768B3] hover:bg-[#0F5799] text-white px-5 sm:px-7 py-4 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
+                            className="group inline-flex items-center gap-2 sm:gap-3 bg-[#1768B3] hover:bg-[#0F5799] text-white px-4 sm:px-7 py-4 text-[10px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
                         >
                             EXPLORE OUR SERVICES
 
@@ -178,7 +232,7 @@ export default function Hero() {
 
                         <Link
                             href="/our-work"
-                            className="group inline-flex items-center gap-3 border border-white/70 hover:border-white hover:bg-white text-white hover:text-[#102D50] px-5 sm:px-7 py-4 text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
+                            className="group inline-flex items-center gap-2 sm:gap-3 border border-white/70 hover:border-white hover:bg-white text-white hover:text-[#102D50] px-4 sm:px-7 py-4 text-[10px] sm:text-xs font-bold tracking-wide transition-all duration-300 rounded-sm"
                         >
                             VIEW OUR PROJECTS
 
@@ -187,12 +241,18 @@ export default function Hero() {
                                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             />
                         </Link>
-
-                    </div>
+                    </motion.div>
 
                     {/* SLIDE INDICATORS */}
-                    <div className="flex items-center gap-3 mt-14">
-
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{
+                            duration: shouldReduceMotion ? 0 : 0.6,
+                            delay: shouldReduceMotion ? 0 : 0.5,
+                        }}
+                        className="flex items-center gap-3 mt-10 sm:mt-14"
+                    >
                         {slides.map((item, index) => (
                             <button
                                 key={index}
@@ -212,8 +272,7 @@ export default function Hero() {
                         <span className="ml-2 text-white/60 text-[10px] tracking-[0.2em] font-semibold">
                             0{currentSlide + 1} / 02
                         </span>
-
-                    </div>
+                    </motion.div>
 
                 </div>
             </div>

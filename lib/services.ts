@@ -1,3 +1,4 @@
+
 export interface Service {
     slug: string;
     number: string;
@@ -26,10 +27,9 @@ export const services: Service[] = [
             "Site supervision and quality checks",
             "Completion and handover",
         ],
-        relatedProjectSlug: "commercial-development",
-        relatedProjectTitle: "Commercial Development",
+        relatedProjectSlug: "house-renovation",
+        relatedProjectTitle: "House Renovation",
     },
-
     {
         slug: "residential-construction",
         number: "02",
@@ -45,10 +45,9 @@ export const services: Service[] = [
             "Quality finishes and detailing",
             "On-site project coordination",
         ],
-        relatedProjectSlug: "residential-development",
-        relatedProjectTitle: "Residential Development",
+        relatedProjectSlug: "house-renovation",
+        relatedProjectTitle: "House Renovation",
     },
-
     {
         slug: "commercial-construction",
         number: "03",
@@ -64,10 +63,9 @@ export const services: Service[] = [
             "Practical, durable build standards",
             "Coordinated project delivery",
         ],
-        relatedProjectSlug: "commercial-development",
-        relatedProjectTitle: "Commercial Development",
+        relatedProjectSlug: "house-renovation",
+        relatedProjectTitle: "House Renovation",
     },
-
     {
         slug: "renovation-remodeling",
         number: "04",
@@ -83,10 +81,9 @@ export const services: Service[] = [
             "Repair and restoration works",
             "Improvement planning and execution",
         ],
-        relatedProjectSlug: "residential-development",
-        relatedProjectTitle: "Residential Development",
+        relatedProjectSlug: "house-renovation",
+        relatedProjectTitle: "House Renovation",
     },
-
     {
         slug: "general-construction-works",
         number: "05",
@@ -102,7 +99,7 @@ export const services: Service[] = [
             "Small to mid-scale construction jobs",
             "Flexible, reliable execution",
         ],
-        relatedProjectSlug: "commercial-development",
-        relatedProjectTitle: "Commercial Development",
+        relatedProjectSlug: "house-renovation",
+        relatedProjectTitle: "House Renovation",
     },
 ];

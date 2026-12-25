@@ -1,16 +1,73 @@
 
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
 
+const filters = ["All", "Residential", "Renovation"];
+
+const IMAGES_PER_PAGE = 6;
+
 export default function OurWorkPage() {
+    const [activeFilter, setActiveFilter] = useState("All");
+    const [currentPage, setCurrentPage] = useState(0);
+
+    const filteredImages = projects.flatMap((project) => {
+        const matchesFilter =
+            activeFilter === "All" ||
+            project.categories?.includes(activeFilter) ||
+            project.category.toLowerCase() === activeFilter.toLowerCase();
+
+        if (!matchesFilter) return [];
+
+        return project.gallery.map((image, index) => ({
+            image,
+            project,
+            index,
+        }));
+    });
+
+    const totalPages = Math.ceil(
+        filteredImages.length / IMAGES_PER_PAGE
+    );
+
+    const currentImages = filteredImages.slice(
+        currentPage * IMAGES_PER_PAGE,
+        (currentPage + 1) * IMAGES_PER_PAGE
+    );
+
+    useEffect(() => {
+        setCurrentPage(0);
+    }, [activeFilter]);
+
+    useEffect(() => {
+        if (totalPages <= 1) return;
+
+        const interval = setInterval(() => {
+            setCurrentPage((previous) => (previous + 1) % totalPages);
+        }, 6000);
+
+        return () => clearInterval(interval);
+    }, [totalPages]);
+
+    const nextPage = () => {
+        setCurrentPage((previous) =>
+            totalPages ? (previous + 1) % totalPages : 0
+        );
+    };
+
+    const previousPage = () => {
+        setCurrentPage((previous) =>
+            totalPages ? (previous - 1 + totalPages) % totalPages : 0
+        );
+    };
+
     return (
         <main className="min-h-screen bg-[#F8F8F6] pb-24 pt-28 text-[#17243A] md:pt-32">
-
             <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
 
                 {/* PAGE INTRODUCTION */}
@@ -47,108 +104,146 @@ export default function OurWorkPage() {
                     </div>
                 </section>
 
-                {/* PROJECT PORTFOLIO */}
+                {/* PORTFOLIO HEADER */}
                 <section>
-                    <div className="mb-8 flex items-center justify-between">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#17243A]/55">
-                            PROJECT PORTFOLIO
+                    <div className="mb-7 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#17243A]/55">
+                                PROJECT PORTFOLIO
+                            </p>
+                            <span className="hidden h-px w-12 bg-[#17243A]/10 sm:block" />
+                        </div>
+
+                        <p className="text-xs text-[#17243A]/45">
+                            {filteredImages.length} photographs
                         </p>
-                        <span className="ml-5 h-px flex-1 bg-[#17243A]/10" />
                     </div>
 
-                    <div className="grid grid-cols-1 items-start gap-7 md:grid-cols-12 lg:gap-8">
-                        {projects.map((project, i) => {
-                            const isEven = i % 2 === 0;
-                            const colSpan = isEven
-                                ? "md:col-span-7"
-                                : "md:col-span-5";
+                    {/* FILTERS */}
+                    <div className="mb-9 flex flex-wrap gap-3">
+                        {filters.map((filter) => (
+                            <button
+                                key={filter}
+                                onClick={() => setActiveFilter(filter)}
+                                className={`border px-5 py-3 text-[11px] font-semibold uppercase tracking-wider transition-all duration-300 ${activeFilter === filter
+                                        ? "border-[#0A1E3D] bg-[#0A1E3D] text-white"
+                                        : "border-[#17243A]/15 bg-transparent text-[#17243A]/65 hover:border-[#B9852F] hover:text-[#B9852F]"
+                                    }`}
+                            >
+                                {filter}
+                            </button>
+                        ))}
+                    </div>
 
-                            const aspectRatio = isEven
-                                ? "aspect-[4/3] lg:aspect-[16/11]"
-                                : "aspect-[3/4] lg:aspect-[4/5]";
-
-                            const topOffset =
-                                isEven && i !== 0 ? "md:mt-16" : "";
-
-                            return (
+                    {/* IMAGE SLIDER */}
+                    {currentImages.length > 0 ? (
+                        <div className="overflow-hidden">
+                            <AnimatePresence mode="wait">
                                 <motion.div
-                                    key={project.slug}
-                                    className={`${colSpan} ${topOffset}`}
-                                    initial={{ opacity: 0, y: 25 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{
-                                        once: true,
-                                        margin: "-50px",
-                                    }}
+                                    key={`${activeFilter}-${currentPage}`}
+                                    initial={{ opacity: 0, x: 45 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -45 }}
                                     transition={{
-                                        duration: 0.6,
-                                        delay: i * 0.07,
+                                        duration: 0.45,
+                                        ease: "easeInOut",
                                     }}
+                                    className="grid grid-cols-1 items-start gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12"
                                 >
-                                    <Link
-                                        href={`/our-work/${project.slug}`}
-                                        className="group block"
-                                    >
-                                        {/* PROJECT IMAGE */}
-                                        <div
-                                            className={`relative ${aspectRatio} mb-5 overflow-hidden bg-[#E8E8E3]`}
+                                    {currentImages.map((item, index) => (
+                                        <motion.div
+                                            key={`${item.project.slug}-${item.image}`}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{
+                                                duration: 0.4,
+                                                delay: index * 0.06,
+                                            }}
                                         >
-                                            <Image
-                                                src={project.image}
-                                                alt={project.title}
-                                                fill
-                                                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                                                sizes="(max-width: 768px) 100vw, 60vw"
-                                            />
+                                            <Link
+                                                href={`/our-work/${item.project.slug}`}
+                                                className="group block"
+                                            >
+                                                <div className="relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]">
+                                                    <Image
+                                                        src={item.image}
+                                                        alt={`${item.project.title} - project photograph ${item.index + 1}`}
+                                                        fill
+                                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                    />
 
-                                            <div className="absolute inset-0 bg-[#0A1E3D]/10 transition-colors duration-500 group-hover:bg-[#0A1E3D]/20" />
+                                                    <div className="absolute inset-0 bg-[#0A1E3D]/10 transition-colors duration-500 group-hover:bg-[#0A1E3D]/25" />
 
-                                            {/* PROJECT CATEGORY */}
-                                            <div className="absolute left-4 top-4">
-                                                <span className="border border-white/30 bg-[#0A1E3D]/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
-                                                    {project.category}
-                                                </span>
-                                            </div>
+                                                    <div className="absolute left-4 top-4">
+                                                        <span className="border border-white/30 bg-[#0A1E3D]/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
+                                                            {item.project.category}
+                                                        </span>
+                                                    </div>
 
-                                            {/* PROJECT YEAR */}
-                                            <div className="absolute right-4 top-4">
-                                                <span className="bg-white/90 px-3 py-2 text-[10px] font-semibold tracking-wider text-[#17243A] backdrop-blur-sm">
-                                                    {project.year || "2026"}
-                                                </span>
-                                            </div>
+                                                    <div className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center bg-[#E5AD45] text-[#0A1E3D] transition-colors duration-300 group-hover:bg-white">
+                                                        <ArrowUpRight size={19} />
+                                                    </div>
+                                                </div>
 
-                                            {/* VIEW PROJECT ICON */}
-                                            <div className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center bg-[#E5AD45] text-[#0A1E3D] transition-all duration-300 group-hover:bg-white">
-                                                <ArrowUpRight
-                                                    size={19}
-                                                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                                />
-                                            </div>
-                                        </div>
+                                                <div className="mt-4 flex items-center justify-between gap-3 border-b border-[#17243A]/10 pb-4">
+                                                    <div>
+                                                        <h2 className="font-heading text-lg font-semibold tracking-tight transition-colors duration-300 group-hover:text-[#B9852F] md:text-xl">
+                                                            {item.project.title}
+                                                        </h2>
+                                                        <p className="mt-1 text-xs text-[#17243A]/55">
+                                                            {item.project.location}
+                                                        </p>
+                                                    </div>
 
-                                        {/* PROJECT DETAILS */}
-                                        <div className="flex items-start justify-between gap-4 border-b border-[#17243A]/10 pb-5">
-                                            <div>
-                                                <h2 className="font-heading text-xl font-semibold tracking-tight text-[#17243A] transition-colors duration-300 group-hover:text-[#B9852F] md:text-2xl">
-                                                    {project.title}
-                                                </h2>
-
-                                                <p className="mt-2 text-sm text-[#17243A]/55">
-                                                    {project.location || " "}
-                                                </p>
-                                            </div>
-
-                                            <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#17243A]/40">
-                                                0{i + 1}
-                                            </span>
-                                        </div>
-                                    </Link>
+                                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#17243A]/40">
+                                                        VIEW
+                                                    </span>
+                                                </div>
+                                            </Link>
+                                        </motion.div>
+                                    ))}
                                 </motion.div>
-                            );
-                        })}
-                    </div>
-                </section>
+                            </AnimatePresence>
+                        </div>
+                    ) : (
+                        <div className="py-20 text-center text-sm text-[#17243A]/55">
+                            No projects found in this category.
+                        </div>
+                    )}
 
+                    {/* SLIDER CONTROLS */}
+                    {totalPages > 1 && (
+                        <div className="mt-10 flex items-center justify-between border-t border-[#17243A]/10 pt-6">
+                            <p className="text-xs text-[#17243A]/55">
+                                Showing {currentPage * IMAGES_PER_PAGE + 1}–
+                                {Math.min(
+                                    (currentPage + 1) * IMAGES_PER_PAGE,
+                                    filteredImages.length
+                                )}{" "}
+                                of {filteredImages.length}
+                            </p>
+
+                            <div className="flex items-center gap-3">
+                                <button
+                                    onClick={previousPage}
+                                    aria-label="Previous projects"
+                                    className="flex h-11 w-11 items-center justify-center border border-[#17243A]/20 transition-colors hover:border-[#B9852F] hover:text-[#B9852F]"
+                                >
+                                    <ArrowLeft size={18} />
+                                </button>
+
+                                <button
+                                    onClick={nextPage}
+                                    aria-label="Next projects"
+                                    className="flex h-11 w-11 items-center justify-center bg-[#0A1E3D] text-white transition-colors hover:bg-[#B9852F]"
+                                >
+                                    <ArrowRight size={18} />
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </section>
             </div>
         </main>
     );

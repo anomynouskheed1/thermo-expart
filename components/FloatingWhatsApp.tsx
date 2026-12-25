@@ -4,7 +4,7 @@
 import { motion } from "framer-motion";
 import { WHATSAPP_MESSAGE } from "@/lib/config";
 
-const WHATSAPP_NUMBER = "254717803558";
+const WHATSAPP_NUMBER = "254 712 751998";
 
 export default function FloatingWhatsApp() {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;

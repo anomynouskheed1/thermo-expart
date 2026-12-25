@@ -2,7 +2,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import {
+    motion,
+    useInView,
+    useReducedMotion,
+} from "framer-motion";
+
 import {
     Building2,
     Users,
@@ -45,19 +50,29 @@ function CountUp({
     value,
     suffix,
     active,
+    reducedMotion,
 }: {
     value: number;
     suffix: string;
     active: boolean;
+    reducedMotion: boolean;
 }) {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(
+        reducedMotion ? value : 0
+    );
 
     useEffect(() => {
         if (!active) return;
 
+        if (reducedMotion) {
+            setCount(value);
+            return;
+        }
+
         let frame = 0;
-        const duration = 1600;
         let startTime: number | null = null;
+
+        const duration = 1800;
 
         const animate = (time: number) => {
             if (startTime === null) startTime = time;
@@ -67,7 +82,7 @@ function CountUp({
                 1
             );
 
-            const eased = 1 - Math.pow(1 - progress, 3);
+            const eased = 1 - Math.pow(1 - progress, 4);
 
             setCount(Math.round(value * eased));
 
@@ -79,80 +94,118 @@ function CountUp({
         frame = requestAnimationFrame(animate);
 
         return () => cancelAnimationFrame(frame);
-    }, [active, value]);
+    }, [active, value, reducedMotion]);
 
     return (
         <>
-            {count}{suffix}
+            {count}
+            {suffix}
         </>
     );
 }
 
 export default function StatsSection() {
-    const sectionRef = useRef(null);
+    const sectionRef = useRef<HTMLElement | null>(null);
+
     const isInView = useInView(sectionRef, {
         once: true,
-        margin: "-80px",
+        margin: "-100px",
     });
+
     const prefersReducedMotion = useReducedMotion();
+
+    const shouldReduceMotion = Boolean(prefersReducedMotion);
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: shouldReduceMotion ? 0 : 0.14,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: {
+            opacity: 0,
+            y: shouldReduceMotion ? 0 : 28,
+        },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: shouldReduceMotion ? 0 : 0.7,
+                ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
 
     return (
         <section
             ref={sectionRef}
-            className="relative bg-white border-b border-gray-200"
+            className="relative border-b border-gray-200 bg-white"
         >
             <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
 
-                    {statistics.map((stat, index) => {
+                <motion.div
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate={isInView ? "visible" : "hidden"}
+                    className="grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4"
+                >
+                    {statistics.map((stat) => {
                         const Icon = stat.icon;
 
                         return (
                             <motion.div
                                 key={stat.label}
-                                initial={
-                                    prefersReducedMotion
-                                        ? false
-                                        : { opacity: 0, y: 20 }
-                                }
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 0.6,
-                                    delay: index * 0.1,
-                                }}
-                                className="flex items-start gap-5 px-4 py-9 sm:px-6 lg:px-7"
+                                variants={itemVariants}
+                                className="group flex items-start gap-5 px-4 py-9 sm:px-6 lg:px-7"
                             >
-                                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-[#F3F6FA] text-[#1E5FA8] rounded-sm">
+                                <motion.div
+                                    initial={
+                                        shouldReduceMotion
+                                            ? false
+                                            : { scale: 0.8, opacity: 0 }
+                                    }
+                                    animate={
+                                        isInView
+                                            ? { scale: 1, opacity: 1 }
+                                            : {}
+                                    }
+                                    transition={{
+                                        duration: 0.6,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        delay: shouldReduceMotion ? 0 : 0.15,
+                                    }}
+                                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-sm bg-[#F3F6FA] text-[#1E5FA8] transition-colors duration-300 group-hover:bg-[#0A1E3D] group-hover:text-white"
+                                >
                                     <Icon size={24} strokeWidth={1.7} />
-                                </div>
+                                </motion.div>
 
                                 <div>
-                                    <p className="font-heading font-bold text-3xl md:text-4xl text-[#0A1E3D] tracking-tight">
+                                    <p className="font-heading text-3xl font-bold tracking-tight text-[#0A1E3D] md:text-4xl">
                                         <CountUp
                                             value={stat.value}
                                             suffix={stat.suffix}
-                                            active={
-                                                prefersReducedMotion
-                                                    ? false
-                                                    : isInView
-                                            }
+                                            active={isInView}
+                                            reducedMotion={shouldReduceMotion}
                                         />
                                     </p>
 
-                                    <h3 className="text-[#0A1E3D] text-[11px] font-bold tracking-[0.09em] mt-2">
+                                    <h3 className="mt-2 text-[11px] font-bold tracking-[0.09em] text-[#0A1E3D]">
                                         {stat.label}
                                     </h3>
 
-                                    <p className="text-[#777F89] text-xs leading-relaxed mt-2 max-w-[190px]">
+                                    <p className="mt-2 max-w-[190px] text-xs leading-relaxed text-[#777F89]">
                                         {stat.description}
                                     </p>
                                 </div>
                             </motion.div>
                         );
                     })}
+                </motion.div>
 
-                </div>
             </div>
         </section>
     );

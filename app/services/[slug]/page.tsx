@@ -1,4 +1,5 @@
 
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,6 +15,56 @@ interface PageProps {
     params: Promise<{ slug: string }>;
 }
 
+const BASE_URL = "https://thermo-expert.com";
+
+export async function generateMetadata({
+    params,
+}: PageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const service = services.find((s) => s.slug === slug);
+
+    if (!service) {
+        return {
+            title: "Service Not Found",
+            robots: {
+                index: false,
+                follow: false,
+            },
+        };
+    }
+
+    const title = `${service.title} in Nairobi, Kenya`;
+    const description = `${service.tagline} Contact Thermo Expert Construction Company Ltd for professional ${service.title.toLowerCase()} services in Nairobi and across Kenya.`;
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/services/${service.slug}`,
+        },
+        openGraph: {
+            title: `${service.title} | Thermo Expert Construction`,
+            description,
+            url: `${BASE_URL}/services/${service.slug}`,
+            type: "website",
+            images: [
+                {
+                    url: service.image,
+                    width: 1200,
+                    height: 630,
+                    alt: `${service.title} - Thermo Expert Construction`,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [service.image],
+        },
+    };
+}
+
 export default async function ServiceDetailPage({ params }: PageProps) {
     const { slug } = await params;
     const service = services.find((s) => s.slug === slug);
@@ -24,11 +75,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
     return (
         <main className="min-h-screen bg-[#F8F8F6] text-[#17243A]">
-
-            {/* PAGE CONTENT */}
             <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-28 md:pt-32 lg:px-12">
 
-                {/* BACK LINK */}
                 <div className="mb-10">
                     <Link
                         href="/services"
@@ -42,14 +90,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </Link>
                 </div>
 
-                {/* SERVICE INTRODUCTION */}
                 <section className="mb-16 grid items-center gap-10 md:mb-20 lg:grid-cols-2 lg:gap-16">
-
-                    {/* IMAGE */}
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#E8E8E3]">
                         <Image
                             src={service.image}
-                            alt={service.title}
+                            alt={`${service.title} by Thermo Expert Construction`}
                             fill
                             priority
                             className="object-cover"
@@ -65,7 +110,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         </div>
                     </div>
 
-                    {/* TEXT */}
                     <div>
                         <div className="mb-5 flex items-center gap-3">
                             <span className="h-px w-8 bg-[#E5AD45]" />
@@ -86,10 +130,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* DESCRIPTION AND FEATURES */}
                 <section className="grid grid-cols-1 gap-8 border-t border-[#17243A]/10 py-14 md:py-16 lg:grid-cols-12 lg:gap-12">
-
-                    {/* DESCRIPTION */}
                     <div className="space-y-5 lg:col-span-5">
                         <div className="mb-4 flex items-center gap-3">
                             <span className="h-px w-7 bg-[#E5AD45]" />
@@ -107,13 +148,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         </p>
                     </div>
 
-                    {/* FEATURES */}
                     <div className="border border-[#17243A]/10 bg-white p-7 md:p-9 lg:col-span-6 lg:col-start-7">
                         <div className="mb-7 flex items-center gap-3">
-                            <Layers
-                                size={19}
-                                className="text-[#B9852F]"
-                            />
+                            <Layers size={19} className="text-[#B9852F]" />
                             <h2 className="font-heading text-lg font-semibold text-[#17243A] md:text-xl">
                                 What This Covers
                             </h2>
@@ -136,10 +173,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* RELATED PROJECT */}
                 <section className="mt-8 bg-[#0A1E3D] p-8 text-white md:p-12 lg:p-14">
                     <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-
                         <div className="max-w-2xl">
                             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5AD45]">
                                 RELATED PROJECT
@@ -167,7 +202,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </div>
                 </section>
 
-                {/* BACK TO SERVICES */}
                 <div className="mt-10">
                     <Link
                         href="/services"

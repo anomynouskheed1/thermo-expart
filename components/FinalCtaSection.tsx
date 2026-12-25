@@ -20,7 +20,7 @@ export default function FinalCtaSection() {
                     {/* Image */}
                     <div className="group relative min-h-[300px] overflow-hidden sm:min-h-[400px] lg:min-h-[480px]">
                         <Image
-                            src="/images/projects/project-1.jpg"
+                            src="/images/projects/9.jpeg"
                             alt="Construction project by Thermo Expert"
                             fill
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
